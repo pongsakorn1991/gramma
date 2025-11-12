@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>ฝึก Verb Tenses</title>
+<style>
+  body { font-family: Arial, sans-serif; padding: 20px; max-width: 600px; margin: auto; }
+  #question { font-size: 1.2em; margin-bottom: 10px; }
+  #answer { width: 100%; padding: 8px; font-size: 1em; }
+  #feedback { margin-top: 5px; font-weight: bold; }
+  button { margin-top: 10px; padding: 5px 10px; }
+</style>
+</head>
+<body>
+
+<h2>ฝึกโครงสร้าง Verb Tenses</h2>
+<div id="question"></div>
+<input type="text" id="answer" placeholder="พิมพ์โครงสร้างแล้วกด Enter">
+<div id="feedback"></div>
+<button id="showAnswer">ดูเฉลย</button>
+
+<script>
+const tenses = [
+  {name: "Present Simple", answer: "S+V1"},
+  {name: "Present Continuous", answer: "S+is/am/are+V.ing"},
+  {name: "Present Perfect", answer: "S+has/have+V3"},
+  {name: "Present Perfect Continuous", answer: "S+has/have been+V.ing"},
+  {name: "Past Simple", answer: "S+V2"},
+  {name: "Past Continuous", answer: "S+was/were+V.ing"},
+  {name: "Past Perfect", answer: "S+had+V3"},
+  {name: "Past Perfect Continuous", answer: "S+had been+V.ing"},
+  {name: "Future Simple", answer: "S+will+V1"},
+  {name: "Future Continuous", answer: "S+will be+V.ing"},
+  {name: "Future Perfect", answer: "S+will have+V3"},
+  {name: "Future Perfect Continuous", answer: "S+will have been+V.ing"}
+];
+
+let remaining = [...tenses]; // เก็บคำถามที่ยังไม่ทำ
+
+function getRandomQuestion() {
+  const index = Math.floor(Math.random() * remaining.length);
+  const question = remaining[index];
+  remaining.splice(index, 1); // ลบคำถามที่สุ่มแล้ว
+  return question;
+}
+
+let currentQuestion;
+
+function showQuestion() {
+  if(remaining.length === 0) {
+    document.getElementById('question').textContent = "คุณทำครบทุก Tense แล้ว 🎉";
+    document.getElementById('answer').style.display = 'none';
+    document.getElementById('showAnswer').style.display = 'none';
+    document.getElementById('feedback').textContent = '';
+    return;
+  }
+  currentQuestion = getRandomQuestion();
+  document.getElementById('question').textContent = `โครงสร้างของ ${currentQuestion.name} คือ?`;
+  document.getElementById('answer').value = '';
+  document.getElementById('feedback').textContent = '';
+}
+
+document.getElementById('answer').addEventListener('keydown', function(e) {
+  if(e.key === 'Enter') {
+    e.preventDefault();
+    checkAnswer();
+  }
+});
+
+document.getElementById('showAnswer').addEventListener('click', function() {
+  document.getElementById('feedback').textContent = `เฉลย: ${currentQuestion.answer}`;
+});
+
+function checkAnswer() {
+  const userAnswer = document.getElementById('answer').value.trim();
+  if(userAnswer.toLowerCase() === currentQuestion.answer.toLowerCase()) {
+    document.getElementById('feedback').textContent = "ถูกต้อง!";
+    setTimeout(showQuestion, 800);
+  } else {
+    document.getElementById('feedback').textContent = "ผิด ลองอีกครั้ง หรือกดดูเฉลย";
+  }
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
